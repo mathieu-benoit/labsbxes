@@ -44,6 +44,20 @@
     ]
   },
   {
+    "id": "hello-sbx",
+    "dir": "examples/hello-sbx",
+    "icon": "stacks",
+    "title": "Hello sbx in sbx",
+    "description": "The Docker Sandboxes CLI inside a sandbox: check it, sign in, and start a sandbox from there, in the cloud or nested where the machine allows it.",
+    "package": "ghcr.io/mathieu-benoit/labsbxes/hello-sbx",
+    "chips": [
+      "content kit",
+      "kit set",
+      "sbx cli",
+      "nested"
+    ]
+  },
+  {
     "id": "dhi-launch",
     "url": "https://mathieu-benoit.github.io/dhi-launch/sbx.html",
     "icon": "verified_user",

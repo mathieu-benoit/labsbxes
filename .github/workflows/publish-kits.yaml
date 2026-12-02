@@ -8,12 +8,14 @@ name: publish-kits
 #   labspace             kit/                            the Labspace runtime (a mixin for the `shell` agent)
 #   hello-lab-mixin      examples/hello-lab/             a lab's content, as a kit
 #   building-images-lab-mixin examples/building-images-lab/ a lab's content, as a kit
+#   hello-sbx-mixin      examples/hello-sbx/             a lab's content and the sbx CLI, as a kit
 #
 # and, once those are built, a kit set per lab that merges the `shell` workload,
 # the Labspace kit and the lab's content kit into one reference:
 #
 #   hello-lab                examples/hello-lab/set/
 #   building-images-lab      examples/building-images-lab/set/
+#   hello-sbx                examples/hello-sbx/set/
 #
 # What gets pushed, by event:
 #
@@ -39,6 +41,7 @@ on:
       - "kit/**"
       - "examples/hello-lab/**"
       - "examples/building-images-lab/**"
+      - "examples/hello-sbx/**"
       - ".github/workflows/publish-kits.yaml"
       - ".github/workflows/build-kit.yaml"
   push:
@@ -77,18 +80,20 @@ jobs:
           labspace="$(read_version kit/labspace.yaml)"
           hello_lab="$(read_version examples/hello-lab/hello-lab.yaml)"
           building_images_lab="$(read_version examples/building-images-lab/building-images-lab.yaml)"
+          hello_sbx="$(read_version examples/hello-sbx/hello-sbx.yaml)"
           echo "labspace:        ${labspace:-<none>}"
           echo "hello-lab:       ${hello_lab:-<none>}"
           echo "building-images-lab: ${building_images_lab:-<none>}"
+          echo "hello-sbx:       ${hello_sbx:-<none>}"
 
-          if [ -z "$labspace" ] || [ "$labspace" != "$hello_lab" ] || [ "$labspace" != "$building_images_lab" ]; then
-            echo "::error::The kits must share one version: kit/labspace.yaml says '${labspace}', examples/hello-lab/hello-lab.yaml says '${hello_lab}', examples/building-images-lab/building-images-lab.yaml says '${building_images_lab}'."
+          if [ -z "$labspace" ] || [ "$labspace" != "$hello_lab" ] || [ "$labspace" != "$building_images_lab" ] || [ "$labspace" != "$hello_sbx" ]; then
+            echo "::error::The kits must share one version: kit/labspace.yaml says '${labspace}', examples/hello-lab/hello-lab.yaml says '${hello_lab}', examples/building-images-lab/building-images-lab.yaml says '${building_images_lab}', examples/hello-sbx/hello-sbx.yaml says '${hello_sbx}'."
             exit 1
           fi
 
           # The kit sets: same version, and every member from this repository
           # listed at it (build-kit.yaml retags them on non-release runs).
-          for set in examples/hello-lab/set/hello-lab-set.yaml examples/building-images-lab/set/building-images-lab-set.yaml; do
+          for set in examples/hello-lab/set/hello-lab-set.yaml examples/building-images-lab/set/building-images-lab-set.yaml examples/hello-sbx/set/hello-sbx-set.yaml; do
             set_version="$(read_version "$set")"
             echo "$(basename "$set" .yaml): ${set_version:-<none>}"
             if [ "$set_version" != "$labspace" ]; then
@@ -128,6 +133,9 @@ jobs:
           - name: building-images-lab-mixin
             context: examples/building-images-lab
             descriptor: examples/building-images-lab/building-images-lab.yaml
+          - name: hello-sbx-mixin
+            context: examples/hello-sbx
+            descriptor: examples/hello-sbx/hello-sbx.yaml
     uses: ./.github/workflows/build-kit.yaml
     permissions:
       contents: read
@@ -152,6 +160,9 @@ jobs:
           - name: building-images-lab
             context: examples/building-images-lab/set
             descriptor: examples/building-images-lab/set/building-images-lab-set.yaml
+          - name: hello-sbx
+            context: examples/hello-sbx/set
+            descriptor: examples/hello-sbx/set/hello-sbx-set.yaml
     uses: ./.github/workflows/build-kit.yaml
     permissions:
       contents: read

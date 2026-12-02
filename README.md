@@ -4,15 +4,17 @@ Run a [Labspace](https://github.com/dockersamples/labspace-infra) (instructions 
 
 ## Kits
 
-This repository publishes three kits, and a kit set per lab, to GitHub Container Registry. Each kit has its own README with its run commands and the ports to pin:
+This repository publishes four kits, and a kit set per lab, to GitHub Container Registry. Each kit has its own README with its run commands and the ports to pin:
 
 | Kit | Package | README |
 |---|---|---|
 | Labspace runtime: the interface, VS Code and a private Docker engine | `ghcr.io/mathieu-benoit/labsbxes/labspace` | [kit/README.md](kit/README.md) |
 | Hello Labspace: a minimal lab (content kit) | `ghcr.io/mathieu-benoit/labsbxes/hello-lab-mixin` | [examples/hello-lab/README.md](examples/hello-lab/README.md) |
 | Building Container Images: Best Practices (content kit) | `ghcr.io/mathieu-benoit/labsbxes/building-images-lab-mixin` | [examples/building-images-lab/README.md](examples/building-images-lab/README.md) |
+| Hello sbx in sbx: the sbx CLI inside a sandbox (content kit) | `ghcr.io/mathieu-benoit/labsbxes/hello-sbx-mixin` | [examples/hello-sbx/README.md](examples/hello-sbx/README.md) |
 | Hello Labspace, ready to run (kit set) | `ghcr.io/mathieu-benoit/labsbxes/hello-lab` | [examples/hello-lab/README.md](examples/hello-lab/README.md) |
 | Building Container Images: Best Practices, ready to run (kit set) | `ghcr.io/mathieu-benoit/labsbxes/building-images-lab` | [examples/building-images-lab/README.md](examples/building-images-lab/README.md) |
+| Hello sbx in sbx, ready to run (kit set) | `ghcr.io/mathieu-benoit/labsbxes/hello-sbx` | [examples/hello-sbx/README.md](examples/hello-sbx/README.md) |
 
 A content kit always runs with the Labspace kit. A lab's kit set merges the two with the `shell` sandbox, so it runs on its own, with no `shell` and no `--kit`. Commands for all of them are in [Published kits](#published-kits-github-actions).
 
@@ -149,8 +151,10 @@ docker buildx build --builder kit-builder examples/hello-lab/set -f examples/hel
 | Labspace runtime | `ghcr.io/mathieu-benoit/labsbxes/labspace` | [kit/](kit) |
 | `hello-lab` content | `ghcr.io/mathieu-benoit/labsbxes/hello-lab-mixin` | [examples/hello-lab/](examples/hello-lab) |
 | `building-images-lab` content | `ghcr.io/mathieu-benoit/labsbxes/building-images-lab-mixin` | [examples/building-images-lab/](examples/building-images-lab) |
+| `hello-sbx` content and sbx CLI | `ghcr.io/mathieu-benoit/labsbxes/hello-sbx-mixin` | [examples/hello-sbx/](examples/hello-sbx) |
 | `hello-lab` kit set | `ghcr.io/mathieu-benoit/labsbxes/hello-lab` | [examples/hello-lab/set/](examples/hello-lab/set) |
 | `building-images-lab` kit set | `ghcr.io/mathieu-benoit/labsbxes/building-images-lab` | [examples/building-images-lab/set/](examples/building-images-lab/set) |
+| `hello-sbx` kit set | `ghcr.io/mathieu-benoit/labsbxes/hello-sbx` | [examples/hello-sbx/set/](examples/hello-sbx/set) |
 
 Run them from a **dedicated, empty folder**. `sbx run` mounts the current folder into the sandbox as its workspace, read-write. Started from your home directory, that would hand the sandbox your SSH keys, cloud and registry credentials, shell history and every other project, which defeats the point of a sandbox. Give it only what the lab needs: with a content kit the lab doesn't use the workspace at all, so an empty folder is enough. (`sbx` also blocks the home directory outright, with `mount "/Users/<you>" overlaps Sandboxes configuration, state or credentials`.)
 
@@ -198,7 +202,7 @@ Then open the host port `sbx port ls <name>` lists for sandbox port 3030 (for ex
 
 The kit sets are built after the kits, since their members must already be published. Commits to `main` don't publish anything on their own.
 
-The kits are versioned **in lockstep**. To release, bump `version:` to the same value in every descriptor (`kit/labspace.yaml`, `examples/hello-lab/hello-lab.yaml`, `examples/building-images-lab/building-images-lab.yaml`, and the two `set/*-set.yaml`, whose members are listed at that version too), merge, then push the matching tag (`git tag v0.2.0 && git push origin v0.2.0`). The workflow's first job fails the run if the versions differ, if a set lists one of this repository's kits at another version, or if the tag doesn't name them (`v0.2.0` must mean `0.2.0`). The `v` is only on the git tag; the published image tags have none (`:0.2.0`), as the kit spec requires.
+The kits are versioned **in lockstep**. To release, bump `version:` to the same value in every descriptor (`kit/labspace.yaml`, `examples/hello-lab/hello-lab.yaml`, `examples/building-images-lab/building-images-lab.yaml`, `examples/hello-sbx/hello-sbx.yaml`, and the three `set/*-set.yaml`, whose members are listed at that version too), merge, then push the matching tag (`git tag v0.2.0 && git push origin v0.2.0`). The workflow's first job fails the run if the versions differ, if a set lists one of this repository's kits at another version, or if the tag doesn't name them (`v0.2.0` must mean `0.2.0`). The `v` is only on the git tag; the published image tags have none (`:0.2.0`), as the kit spec requires.
 
 The workflow runs `kit-tck validate` (the specification's conformance checker, pinned and checksum-verified) every time: on pull requests against the built OCI layout, and after each publish against the artifact that actually reached the registry. The descriptors' `sourceUrl` becomes the `org.opencontainers.image.source` annotation, which is what links the packages to this repository.
 
@@ -253,6 +257,8 @@ examples/hello-lab/      # a tiny lab: a content repo, and (hello-lab.yaml/.dock
   set/hello-lab-set.yaml #   its kit set: shell + the Labspace kit + the content kit
 examples/building-images-lab/ # a content kit fetching dockersamples/labspace-building-images at build time (Quote App on 5050)
   set/building-images-lab-set.yaml
+examples/hello-sbx/      # instructions only, plus the sbx CLI (docker-sbx from the DHI package repository): sbx in sbx
+  set/hello-sbx-set.yaml
 site/                    # the GitHub Pages landing page: kits.json, build.sh, index.html, app.js, style.css, pages/
 ```
 

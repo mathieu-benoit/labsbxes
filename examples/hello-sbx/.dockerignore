@@ -1,0 +1,5 @@
+# Keep the build context to the lab's content.
+*
+!labspace
+!hello-sbx.yaml
+!hello-sbx.dockerfile

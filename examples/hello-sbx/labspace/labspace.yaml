@@ -1,0 +1,15 @@
+metadata:
+  id: mathieu-benoit/hello-sbx
+  contentVersion: 0.0.1
+
+title: Hello sbx in sbx
+description: >
+  A minimal Labspace that checks the Docker Sandboxes CLI works inside a Docker Sandbox.
+
+sections:
+  - title: The sbx CLI in a sandbox
+    contentPath: 01-cli.md
+  - title: Sign in
+    contentPath: 02-sign-in.md
+  - title: A sandbox from a sandbox
+    contentPath: 03-sandbox.md

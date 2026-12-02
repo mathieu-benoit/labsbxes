@@ -1,0 +1,55 @@
+# syntax=docker/sandbox-kit:3
+#
+# "sbx in sbx": a lab's content plus the one tool it is about, the Docker
+# Sandboxes CLI. It carries the lab's instructions (no project) and the `sbx`
+# CLI from the docker-sbx package of the DHI package repository; everything
+# that shows the lab comes from the Labspace kit (../../kit).
+#
+#   sbx run shell --kit <labspace kit> --kit <this kit>
+schemaVersion: "3"
+kind: mixin
+
+displayName: Hello sbx in sbx (content)
+description: >-
+  The "Hello sbx in sbx" lab: the Docker Sandboxes CLI installed inside a
+  sandbox, with instructions to check it, sign in and start a sandbox from
+  there. To be run by the Labspace kit.
+
+version: "0.1.14"
+
+# Becomes the org.opencontainers.image.source annotation, which is what links
+# the published GHCR package to this repository.
+sourceUrl: https://github.com/mathieu-benoit/labsbxes
+
+# The Labspace kit provides `labspace`. Composing this kit without it fails at
+# resolution instead of producing a sandbox with files and nothing to show them.
+requires: ["labspace >= 0.1.0"]
+
+# One lab per sandbox: a second content kit provides the same name, and the
+# runtime refuses the composition.
+provides: ["labspace-content@0.1.14"]
+
+args:
+  # THE PIN: the docker-sbx package version built into the kit. The DHI package
+  # repository keeps the older versions, so a kit version always carries the
+  # same CLI.
+  sbxVersion:
+    default: "0.55.0"
+    pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
+    description: Version of the docker-sbx package (the sbx CLI) built into the kit
+    buildArg: SBX_VERSION
+
+capabilities:
+  # What the sbx CLI inside the sandbox talks to: Docker sign-in (`sbx login`)
+  # and the Docker Cloud Sandboxes API (`sbx --cloud ...`). Without these, the
+  # sandbox's proxy refuses them ("Approval required for login.docker.com").
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - login.docker.com
+          - auth.docker.com
+          - hub.docker.com
+          - api.docker.com
+          - api.sandboxes-cloud.docker.com
+          - "*.sandboxes-cloud.docker.com"

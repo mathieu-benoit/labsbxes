@@ -7,7 +7,7 @@ A [Sandbox Kit](https://github.com/docker/sandbox-kit-spec) (v3 mixin) that runs
 The kit carries the runtime, not a lab. The lab comes from one of these, first match wins:
 
 1. a folder mounted as the workspace that has `labspace/labspace.yaml` (authoring, demos)
-2. a content kit composed with it, such as [hello-lab](../examples/hello-lab) or [building-images-lab](../examples/building-images-lab)
+2. a content kit composed with it, such as [hello-lab](../examples/hello-lab), [building-images-lab](../examples/building-images-lab) or [hello-sbx](../examples/hello-sbx)
 3. neither: a built-in getting-started lab that explains how to add one
 
 Either way, a lab can bring its own browser tab icon as `labspace/icon.svg`, next to its `labspace.yaml`; without one the tab shows the Docker logo.
