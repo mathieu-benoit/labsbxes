@@ -32,15 +32,17 @@ sbx run ghcr.io/mathieu-benoit/labsbxes/hello-sbx:0.1.14 -p 8085:8085 --name hel
 
 Then run `sbx port ls hello-sbx` and open `http://127.0.0.1:<HOST PORT>/`, with the host port listed for sandbox port 3030, or add `-p 3030:3030` to open http://localhost:3030.
 
+On a Mac with Apple Silicon M3 or later, add `--nested` right after `sbx run` to try the lab's nested local sandbox too, for example `sbx run --nested shell --kit ...`. It's experimental, hidden from `sbx run --help`, and needs the `platform.allowExperimentalFeatures` setting, which is on by default. On any other machine it fails with `nested virtualization is not available`; leave it out, and the rest of the lab still works.
+
 ## What's inside
 
 | Section | |
 |---|---|
 | The sbx CLI in a sandbox | `sbx version`, and `sbx diagnose` to see whether the sandbox has `/dev/kvm` for nested sandboxes |
 | Sign in | `sbx login` from the sandbox, a sign-in of its own |
-| A sandbox from a sandbox | A cloud sandbox (`sbx --cloud run`, `exec`, `rm`), and a nested local one when the machine has nested virtualization |
+| A sandbox from a sandbox | A cloud sandbox (`sbx --cloud run`, `exec`, `rm`), and a nested local one when the lab's sandbox was started with `--nested` |
 
-Local sandboxes need a hypervisor. Inside a sandbox there is one only if the machine running it exposes nested virtualization; otherwise `sbx diagnose` reports `no hypervisor present`, and only cloud sandboxes start. Cloud sandboxes are billed to the account signed in.
+Local sandboxes need a hypervisor. Inside a sandbox there is one only if the sandbox was created with `sbx run --nested`, on macOS Apple Silicon M3+; otherwise `sbx diagnose` reports `no hypervisor present`, and only cloud sandboxes start. Cloud sandboxes are billed to the account signed in.
 
 ## Source
 

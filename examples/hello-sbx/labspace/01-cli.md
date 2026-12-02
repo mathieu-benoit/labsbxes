@@ -21,6 +21,8 @@ sbx diagnose
 Look at the **Virtualization** line under **PLATFORM**:
 
 - **✓**: the sandbox sees `/dev/kvm`, so `sbx` can start local sandboxes from in here, nested in this one.
-- **✗ no hypervisor present**: the machine running this sandbox doesn't expose nested virtualization, so local sandboxes can't start from in here. Cloud sandboxes still can.
+- **✗ no hypervisor present**: this sandbox has no nested virtualization, so local sandboxes can't start from in here. Cloud sandboxes still can.
+
+Nested virtualization is off unless this sandbox was created with `sbx run --nested`, an experimental flag that only works on macOS with Apple Silicon M3 or later. On other machines, `--nested` fails with `nested virtualization is not available`.
 
 The **Daemon** line reports `not reachable` until a command needs it: that's expected.

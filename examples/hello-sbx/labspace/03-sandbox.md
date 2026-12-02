@@ -28,7 +28,7 @@ sbx --cloud rm hello-cloud
 
 ## Nested, on this machine
 
-Only if `sbx diagnose` reported **Virtualization ✓** on the first page. Start a `shell` sandbox inside this one:
+Only if `sbx diagnose` reported **Virtualization ✓** on the first page, which takes a Mac with Apple Silicon M3 or later and this sandbox created with `sbx run --nested`. Start a `shell` sandbox inside this one:
 
 ```bash
 sbx run --detach --name nested shell
