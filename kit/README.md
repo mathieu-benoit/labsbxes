@@ -10,7 +10,7 @@ The kit carries the runtime, not a lab. The lab comes from one of these, first m
 2. a content kit composed with it, such as [hello-lab](../examples/hello-lab) or [building-images-lab](../examples/building-images-lab)
 3. neither: a built-in getting-started lab that explains how to add one
 
-Either way, a lab can bring its own browser tab icon as `labspace/icon.svg`, next to its `labspace.yaml`; without one the tab shows the Docker logo.
+Either way, a lab can bring its own icon as `labspace/icon.svg` (the browser tab icon and the logo of the instructions header) and its own colors as `labspace/theme.css`, next to its `labspace.yaml`; without them the interface shows the Docker logo and its default blue.
 
 ## Run it
 

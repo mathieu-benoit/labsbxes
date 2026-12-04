@@ -78,6 +78,21 @@ else
   cp /opt/labspace/interface/public/docker.svg "$ICON"
 fi
 
+# The interface's colors (see labspace.dockerfile): the lab's own
+# labspace/theme.css if it has one, else an empty stylesheet. Linked while
+# authoring, so an edited theme shows on reload.
+THEME=/labspace/theme.css
+rm -f "$THEME"
+if [ -f "$SRC_LABSPACE/theme.css" ]; then
+  if [ "${LABSPACE_DEV_MODE:-false}" = "true" ] && [ "$SOURCE" = "workspace" ]; then
+    ln -s "$SRC_LABSPACE/theme.css" "$THEME"
+  else
+    cp "$SRC_LABSPACE/theme.css" "$THEME"
+  fi
+else
+  : > "$THEME"
+fi
+
 # The built-in lab names where it looked and which sandbox this is.
 if [ "$SOURCE" = "built-in" ]; then
   esc() { printf '%s' "$1" | sed 's/[\\|&]/\\&/g'; }

@@ -79,6 +79,22 @@ grep -q 'href="/docker.svg"' "$pub/index.html"
 sed -i 's#href="/docker.svg"#href="/labspace-icon.svg"#' "$pub/index.html"
 ln -s /labspace/icon.svg "$pub/labspace-icon.svg"
 
+# The same icon in the instructions header, a separate <img src="/docker.svg">
+# in the built bundle. Only that <img> changes: /docker.svg stays the Docker
+# logo for the CSS mask of a Dockerfile code block's label.
+hdr='src:"/docker.svg",alt:"",className:"workshop-header-logo'
+test "$(grep -l -F "$hdr" "$pub"/assets/*.js | wc -l)" = 1
+sed -i "s#$hdr#src:\"/labspace-icon.svg\",alt:\"\",className:\"workshop-header-logo#" "$(grep -l -F "$hdr" "$pub"/assets/*.js)"
+test "$(grep -l -F "$hdr" "$pub"/assets/*.js | wc -l)" = 0
+
+# The lab's own colors: an optional labspace/theme.css, loaded last so it
+# overrides the interface's stylesheet (Bootstrap variables such as
+# --bs-primary). /labspace-theme.css links to /labspace/theme.css, which
+# labspace-stage.sh fills at every boot (empty when the lab has none).
+grep -q '</body>' "$pub/index.html"
+sed -i 's#</body>#<link rel="stylesheet" href="/labspace-theme.css"></body>#' "$pub/index.html"
+ln -s /labspace/theme.css "$pub/labspace-theme.css"
+
 mkdir -p /out/usr/lib /out/usr/bin /out/home/agent/.local/share/code-server /out/etc/labspace-support /out/labspace
 cp -a /usr/lib/code-server /out/usr/lib/code-server
 cp -a /usr/bin/code-server /out/usr/bin/code-server
