@@ -14,8 +14,8 @@ ARG BASE_IMAGE=docker.io/sbx/shell@sha256:89ed5d63def6bfb2373d408e3ab6ad55aa5c01
 # index digest so a kit version always carries the same interface. To move to
 # a new labspace-infra release, update both lines together:
 #   docker buildx imagetools inspect dockersamples/labspace-interface:<tag> --format '{{.Manifest.Digest}}'
-ARG INTERFACE_IMAGE=dockersamples/labspace-interface:v0.33.0@sha256:a9a7c4d23ed0c08585f6eef619684f2cd50465eca145d4d4a9012815f2afadb7
-ARG EXTENSION_IMAGE=dockersamples/labspace-support-vscode-extension:v0.33.0@sha256:2044d38ff56a23cca6a4890ed0e9ce2f9ec7c1c7f38cbc69fdc5128df1cd52d7
+ARG INTERFACE_IMAGE=dockersamples/labspace-interface:v0.34.0@sha256:a711208bcccfe1fba970f6f7a072c5ac6affa9c2f5638eb4380e6e3ffad60bd7
+ARG EXTENSION_IMAGE=dockersamples/labspace-support-vscode-extension:v0.34.0@sha256:b55db4efd44b0084b18a4996a928eeca6dc3ae9c0ea3314761d38c757a2617fd
 # The workload has no Node, so the overlay carries one. Checked to run on the
 # Debian 13 base (glibc is forward compatible).
 ARG NODE_IMAGE=node:24-bookworm-slim

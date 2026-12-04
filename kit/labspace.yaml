@@ -26,7 +26,7 @@ args:
   # BUILD phase: which code-server release goes into the overlay. Same pinning
   # approach as the sbx-kits-contrib code-server kit.
   codeServerVersion:
-    default: "4.140.0"
+    default: "4.146.0"
     pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
     description: code-server release to install
     buildArg: CODE_SERVER_VERSION
