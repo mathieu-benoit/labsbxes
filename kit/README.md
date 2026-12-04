@@ -59,7 +59,7 @@ The kit publishes these sandbox ports at create, each on a host port `sbx` picks
 |---|---|---|
 | `appPort` | `3000` | Extra port to publish for the learner's app: `--kit-arg appPort=8080` |
 | `devMode` | `false` | Content authoring: `true` reads `<workspace>/labspace` live, so editing a markdown file on the host and reloading the page shows the change |
-| `codeServerVersion` | `4.140.0` | code-server release built into the kit (build time) |
+| `codeServerVersion` | `4.146.0` | code-server release built into the kit (build time) |
 
 ## Source
 

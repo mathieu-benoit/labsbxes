@@ -232,7 +232,7 @@ One-time setup: under **Settings → Pages**, set the source to **GitHub Actions
 | `workspace-cleaner` | **Removed** | The engine store lives in the sandbox. `sbx rm` deletes every container, volume, network and image the lab created. |
 | `host-port-republisher` | **Removed** | Its job was bridging "container publishes a port" to "localhost on the host". Ports are now published by the runtime (`port@1`, `sbx port ls`). |
 | `configurator` | **Replaced by two small scripts** | `labspace-init.sh` (once: keypair, dirs) and `labspace-stage.sh` (every boot: copy `labspace/` to the instructions dir, write metadata). No git clone, no tarball, no volumes: the content is the workspace, or a content kit. |
-| `interface` | **Kept, unchanged** | Reused from the published `dockersamples/labspace-interface` image (pinned to labspace-infra v0.33.0 by digest in `labspace.dockerfile`), copied into the overlay at build time. The built-in `shell` kit (Debian 13) has no Node, so the overlay also carries the `node` binary from `node:24-bookworm-slim`. |
+| `interface` | **Kept, unchanged** | Reused from the published `dockersamples/labspace-interface` image (pinned to labspace-infra v0.34.0 by digest in `labspace.dockerfile`), copied into the overlay at build time. The built-in `shell` kit (Debian 13) has no Node, so the overlay also carries the `node` binary from `node:24-bookworm-slim`. |
 | `workspace` (code-server) | **Kept, built into the overlay** | Same approach as the `code-server` kit in sbx-kits-contrib: pinned install at build time, no download at create. |
 | `support-vscode-extension` | **Kept, unchanged** | Reused from `dockersamples/labspace-support-vscode-extension`. The JWT + unix socket between interface and IDE still works, now between two processes in one sandbox. |
 | `marlin-mock` (development stack only) | **Removed** | Analytics are off (`analytics_enabled: false`). |
@@ -273,7 +273,7 @@ Logs: `sbx exec my-lab -- cat /tmp/labspace-ui.log /tmp/labspace-ide.log`.
 |---|---|---|
 | `devMode` | `false` | `--kit-arg devMode=true` reads `<workspace>/labspace` live, so editing a markdown file on the host and reloading the page is enough. |
 | `appPort` | `3000` | Extra port published for an app the learner runs, on a random host port (`sbx port ls <name>`). For lab links such as `:tabLink{href="http://localhost:3000"}` to work, also pin it: `-p 3000:3000`. `--kit-arg appPort=8080` changes the port. |
-| `codeServerVersion` | `4.140.0` | Build-time pin. |
+| `codeServerVersion` | `4.146.0` | Build-time pin. |
 
 Egress is limited to Docker Hub (for image pulls) and the Open VSX marketplace. A lab that needs more declares it in its own network policy (`sbx policy`), or in a content kit.
 
