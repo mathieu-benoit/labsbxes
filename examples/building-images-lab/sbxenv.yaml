@@ -1,0 +1,30 @@
+# Declarative environment for the Building Container Images lab, run from source.
+#
+#   sbx env run examples/building-images-lab    # build + compose + boot, then open it
+#   sbx env rm -f building-images-lab           # tear it down
+#
+# Replaces the long `sbx run shell --kit ./kit --kit ./examples/building-images-lab
+# -p ...` command. `sbx env` is experimental, so this file's format may change.
+schemaVersion: "1"
+
+name: building-images-lab
+
+# The built-in shell workload; the Labspace runtime kit layers onto it.
+agent: shell
+
+kits:
+  # The Labspace runtime kit (../../kit), built from source so local changes
+  # are tested. Swap for ghcr.io/mathieu-benoit/labsbxes/labspace:<version> to
+  # pull it prebuilt instead.
+  - ${{ env.fileDir }}/../../kit
+  # This lab's content kit; it fetches dockersamples/labspace-building-images
+  # at build time.
+  - ${{ env.fileDir }}
+
+ports:
+  # The interface embeds the IDE at a fixed localhost:8085, so pin it.
+  - sandbox: 8085
+    host: 8085
+  # The lab's Quote App tab points at http://localhost:5050, so pin that too.
+  - sandbox: 5050
+    host: 5050

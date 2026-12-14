@@ -98,6 +98,14 @@ Running a lab from a workspace folder is for authoring and demos. To hand a lab 
 sbx run shell --kit ./kit --kit ./examples/hello-lab -p 8085:8085 -p 3000:3000 --name hello-lab
 ```
 
+Or, instead of that command, let the lab's [`sbxenv.yaml`](examples/hello-lab/sbxenv.yaml) declare the workload, the kits and the ports, and run it with one command:
+
+```bash
+sbx env run examples/hello-lab
+```
+
+`sbx env` (experimental) reads `examples/<lab>/sbxenv.yaml`, which lists the `shell` agent, the two kits (`../../kit` and the lab, referenced with `${{ env.fileDir }}`) and the pinned ports — the same composition as the `--kit`/`-p` command above. It prints a plan and asks once for approval (add `-f` to skip it); `sbx env rm -f <name>` tears it down. Each example lab ships one ([hello-lab](examples/hello-lab/sbxenv.yaml), [building-images-lab](examples/building-images-lab/sbxenv.yaml)).
+
 [examples/hello-lab](examples/hello-lab) is both a content repo and a content kit: [hello-lab.yaml](examples/hello-lab/hello-lab.yaml) (a mixin that `requires` the Labspace kit and `provides` `labspace-content`) and [hello-lab.dockerfile](examples/hello-lab/hello-lab.dockerfile) (`FROM scratch`, copies `labspace/` and `project/` to `/opt/labspace/content`). To make your own lab a kit, add those two files to its repo, adjusting the name and version. If the lab runs an app the learner opens, declare its port in the content kit with `port@1`, as hello-lab does for 3000: the lab then publishes what it needs whatever `appPort` is set to, and two kits declaring the same port are a single publication.
 
 A lab can bring its own icon: an `icon.svg` next to `labspace.yaml` (`labspace/icon.svg`) becomes the browser tab icon of the interface and the logo in the header of the instructions panel, as hello-lab's does. Without one, both keep the Docker logo. (The icon of a Dockerfile code block's label stays Docker's.) It works the same for a content kit, since `labspace/` is copied whole, and for a workspace content repo; with `devMode=true` an edited icon shows on reload (browsers cache tab icons, so a hard reload may be needed).

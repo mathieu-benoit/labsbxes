@@ -1,0 +1,30 @@
+# Declarative environment for the Hello Labspace lab, run from source.
+#
+#   sbx env run examples/hello-lab        # build + compose + boot, then open it
+#   sbx env rm -f hello-lab               # tear it down
+#
+# Replaces the long `sbx run shell --kit ./kit --kit ./examples/hello-lab -p ...`
+# command: the agent, kits and ports all live here. `sbx env` is experimental,
+# so this file's format may still change.
+schemaVersion: "1"
+
+name: hello-lab
+
+# The built-in shell workload; the Labspace runtime kit layers onto it.
+agent: shell
+
+kits:
+  # The Labspace runtime kit (../../kit), built from source so local changes
+  # are tested. Swap for ghcr.io/mathieu-benoit/labsbxes/labspace:<version> to
+  # pull it prebuilt instead.
+  - ${{ env.fileDir }}/../../kit
+  # This lab's content kit (instructions + project), this directory.
+  - ${{ env.fileDir }}
+
+ports:
+  # The interface embeds the IDE at a fixed localhost:8085, so pin it.
+  - sandbox: 8085
+    host: 8085
+  # hello-lab's tab link points at http://localhost:3000, so pin that too.
+  - sandbox: 3000
+    host: 3000
